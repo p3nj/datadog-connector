@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "datadog",
+  "version": "2.0.1",
+  "description": "Query Datadog logs, metrics, monitors, and events with full attribute passthrough and cursor-based pagination.",
+  "author": {
+    "name": "Benjamin Wang",
+    "url": "https://github.com/p3nj"
+  },
+  "icon": "icon.png",
+  "homepage": "https://github.com/p3nj/p3nj-market",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "servers/dd-server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/servers/dd-server.mjs"],
+      "env": {
+        "DD_API_KEY": "${user_config.api_key}",
+        "DD_APP_KEY": "${user_config.app_key}",
+        "DD_SITE": "${user_config.site}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Datadog API Key",
+      "description": "Your Datadog API key. Found in Organization Settings → API Keys.",
+      "sensitive": true,
+      "required": true
+    },
+    "app_key": {
+      "type": "string",
+      "title": "Datadog Application Key",
+      "description": "Your Datadog Application key. Found in Organization Settings → Application Keys.",
+      "sensitive": true,
+      "required": true
+    },
+    "site": {
+      "type": "string",
+      "title": "Datadog Site",
+      "description": "Your Datadog site, e.g. datadoghq.com, datadoghq.eu, us3.datadoghq.com",
+      "sensitive": false,
+      "required": true,
+      "default": "datadoghq.com"
+    }
+  },
+  "compatibility": {
+    "runtimes": { "node": ">=18" }
+  }
+}
