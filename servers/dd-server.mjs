@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Datadog MCP Server  (v2.0.0)
+ * Datadog MCP Server  (v2.0.2)
  *
  * Generic Datadog integration — not tied to any specific service.
  * Exposes core Datadog Logs API functionality as MCP tools with full attribute passthrough.
  *
- * v2.0.0 changes:
+ * v2.0.2 changes:
  *   - Added cursor-based pagination support (cursor input + next_cursor output)
  *   - Callers can now page through millions of logs by passing next_cursor back
  *
@@ -343,7 +343,7 @@ Use this to answer questions like:
   async (params) => {
     try {
       const data = await ddPost('/api/v2/logs/analytics/aggregate', {
-        compute: [{ aggregation: 'count', type: 'total', metric: 'count' }],
+        compute: [{ aggregation: 'count', type: 'total' }],
         filter: { query: params.query, from: params.from_time, to: params.to_time },
         group_by: [{ facet: params.group_by }],
       });
@@ -351,7 +351,7 @@ Use this to answer questions like:
       const buckets = {};
       let total = 0;
       for (const b of (data.data?.buckets || [])) {
-        const key = b.by?.[params.group_by.replace('@', '')] || b.by?.status || '?';
+        const key = String(Object.values(b.by || {})[0] ?? '?');
         const count = b.computes?.c0 || 0;
         buckets[key] = count;
         total += count;
@@ -453,4 +453,4 @@ server.registerTool(
 // ── Start server ───────────────────────────────────────────────────────────
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error('datadog-mcp-server v2.0.0 running via stdio');
+console.error('datadog-mcp-server v2.0.2 running via stdio');
