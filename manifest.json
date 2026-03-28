@@ -1,6 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
-  "manifest_version": "0.4",
+  "dxt_version": "0.1",
   "name": "datadog",
   "version": "2.0.1",
   "description": "Query Datadog logs, metrics, monitors, and events with full attribute passthrough and cursor-based pagination.",
